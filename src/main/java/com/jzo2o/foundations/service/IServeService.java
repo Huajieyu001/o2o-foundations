@@ -40,4 +40,11 @@ public interface IServeService extends IService<Serve> {
      * @param price 价格
      */
     Serve update(Long id, BigDecimal price);
+
+    /**
+     * 上架
+     *
+     * @param id         服务id
+     */
+    Serve onSale(Long id);
 }
