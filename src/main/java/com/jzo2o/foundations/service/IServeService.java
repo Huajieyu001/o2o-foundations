@@ -7,6 +7,7 @@ import com.jzo2o.foundations.model.dto.request.ServePageQueryReqDTO;
 import com.jzo2o.foundations.model.dto.request.ServeUpsertReqDTO;
 import com.jzo2o.foundations.model.dto.response.ServeResDTO;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 /**
@@ -19,6 +20,7 @@ public interface IServeService extends IService<Serve> {
 
     /**
      * 分页查询服务列表
+     *
      * @param servePageQueryReqDTO 查询条件
      * @return 分页结果
      */
@@ -30,4 +32,12 @@ public interface IServeService extends IService<Serve> {
      * @param serveUpsertReqDTOList 批量新增数据
      */
     void batchAdd(List<ServeUpsertReqDTO> serveUpsertReqDTOList);
+
+    /**
+     * 根据id修改价格
+     *
+     * @param id    服务id
+     * @param price 价格
+     */
+    Serve update(Long id, BigDecimal price);
 }
