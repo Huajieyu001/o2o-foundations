@@ -126,6 +126,14 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
 
     @Override
     public int delete(Long id) {
+        Serve serve = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(serve)) {
+            throw new ForbiddenOperationException("找不到对应的区域服务");
+        }
+
+        if(serve.getSaleStatus() != FoundationStatusEnum.INIT.getStatus()){
+            throw new ForbiddenOperationException("不是草稿状态无法删除");
+        }
         return baseMapper.deleteById(id);
     }
 
