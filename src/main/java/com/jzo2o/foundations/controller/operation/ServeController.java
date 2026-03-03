@@ -70,4 +70,36 @@ public class ServeController {
     public void onSale(@PathVariable("id") Long id) {
         serveService.onSale(id);
     }
+
+    @DeleteMapping("/{id}")
+    public Result<String> delete(@PathVariable("id") Long id) {
+        return serveService.delete(id) > 0 ? Result.ok("删除成功") : Result.error("删除失败");
+    }
+
+    @PutMapping("/offSale/{id}")
+    @ApiOperation("区域服务下架")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
+    })
+    public void offSale(@PathVariable("id") Long id) {
+        serveService.offSale(id);
+    }
+
+    @PutMapping("/onHot/{id}")
+    @ApiOperation("区域服务上热门")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
+    })
+    public void onHot(@PathVariable("id") Long id) {
+
+    }
+
+    @PutMapping("/onHot/{id}")
+    @ApiOperation("区域服务下热门")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
+    })
+    public void offHot(@PathVariable("id") Long id) {
+
+    }
 }

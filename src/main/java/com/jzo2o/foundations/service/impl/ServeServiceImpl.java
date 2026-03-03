@@ -123,4 +123,72 @@ public class ServeServiceImpl extends ServiceImpl<ServeMapper, Serve> implements
         }
         return baseMapper.selectById(id);
     }
+
+    @Override
+    public int delete(Long id) {
+        return baseMapper.deleteById(id);
+    }
+
+    @Override
+    public Serve offSale(Long id) {
+        Serve serve = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(serve)) {
+            throw new ForbiddenOperationException("区域服务不存在");
+        }
+
+        if (serve.getSaleStatus() != FoundationStatusEnum.ENABLE.getStatus()) {
+            throw new ForbiddenOperationException("区域服务未处于上架状态，无法下架");
+        }
+
+        boolean update = lambdaUpdate()
+                .eq(Serve::getId, id)
+                .set(Serve::getSaleStatus, FoundationStatusEnum.DISABLE.getStatus())
+                .update();
+        if (!update) {
+            throw new CommonException("下架失败");
+        }
+        return baseMapper.selectById(id);
+    }
+
+    @Override
+    public Serve onHot(Long id) {
+        Serve serve = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(serve)) {
+            throw new ForbiddenOperationException("区域服务不存在");
+        }
+
+        if (serve.getSaleStatus() != FoundationStatusEnum.ENABLE.getStatus()) {
+            throw new ForbiddenOperationException("区域服务未处于上架状态，无法设置热门状态");
+        }
+
+        boolean update = lambdaUpdate()
+                .eq(Serve::getId, id)
+                .set(Serve::getIsHot, 1)
+                .update();
+        if (!update) {
+            throw new CommonException("设置热门状态失败");
+        }
+        return baseMapper.selectById(id);
+    }
+
+    @Override
+    public Serve offHot(Long id) {
+        Serve serve = baseMapper.selectById(id);
+        if (ObjectUtil.isNull(serve)) {
+            throw new ForbiddenOperationException("区域服务不存在");
+        }
+
+        if (serve.getSaleStatus() != FoundationStatusEnum.ENABLE.getStatus()) {
+            throw new ForbiddenOperationException("区域服务未处于上架状态，无法设置热门状态");
+        }
+
+        boolean update = lambdaUpdate()
+                .eq(Serve::getId, id)
+                .set(Serve::getIsHot, 0)
+                .update();
+        if (!update) {
+            throw new CommonException("设置热门状态失败");
+        }
+        return baseMapper.selectById(id);
+    }
 }

@@ -47,4 +47,32 @@ public interface IServeService extends IService<Serve> {
      * @param id         服务id
      */
     Serve onSale(Long id);
+
+    /**
+     * 删除区域服务
+     *
+     * @param id         服务id
+     */
+    int delete(Long id);
+
+    /**
+     * 下架
+     *
+     * @param id         服务id
+     */
+    Serve offSale(Long id);
+
+    /**
+     * 上热门
+     *
+     * @param id         服务id
+     */
+    Serve onHot(Long id);
+
+    /**
+     * 下热门
+     *
+     * @param id         服务id
+     */
+    Serve offHot(Long id);
 }
