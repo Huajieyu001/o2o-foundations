@@ -1,8 +1,8 @@
 package com.jzo2o.foundations.controller.operation;
 
 
+import com.jzo2o.common.enums.EnableStatusEnum;
 import com.jzo2o.common.model.PageResult;
-import com.jzo2o.common.model.Result;
 import com.jzo2o.foundations.model.dto.request.ServePageQueryReqDTO;
 import com.jzo2o.foundations.model.dto.request.ServeUpsertReqDTO;
 import com.jzo2o.foundations.model.dto.response.ServeResDTO;
@@ -15,6 +15,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
+import javax.validation.constraints.NotNull;
 import java.math.BigDecimal;
 import java.util.List;
 
@@ -26,28 +27,23 @@ import java.util.List;
  * @author itcast
  * @since 2023-07-03
  */
+@Validated
 @RestController("operationServeController")
 @RequestMapping("/operation/serve")
 @Api(tags = "运营端 - 区域服务相关接口")
 public class ServeController {
-
     @Resource
     private IServeService serveService;
 
     @GetMapping("/page")
     @ApiOperation("区域服务分页查询")
     public PageResult<ServeResDTO> page(ServePageQueryReqDTO servePageQueryReqDTO) {
-        return serveService.page(servePageQueryReqDTO);
+        PageResult<ServeResDTO> page = serveService.page(servePageQueryReqDTO);
+        return page;
     }
 
-    /**
-     * 添加区域服务
-     *
-     * @param serveUpsertReqDTOList
-     * @return
-     */
     @PostMapping("/batch")
-    @ApiOperation("区域服务批量添加")
+    @ApiOperation("区域服务批量新增")
     public void add(@RequestBody List<ServeUpsertReqDTO> serveUpsertReqDTOList) {
         serveService.batchAdd(serveUpsertReqDTOList);
     }
@@ -56,10 +52,20 @@ public class ServeController {
     @ApiOperation("区域服务价格修改")
     @ApiImplicitParams({
             @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
-            @ApiImplicitParam(name = "price", value = "价格", required = true, dataTypeClass = BigDecimal.class)
+            @ApiImplicitParam(name = "price", value = "价格", required = true, dataTypeClass = Double.class)
     })
-    public void update(@PathVariable("id") Long id, @RequestParam("price") BigDecimal price) {
-        serveService.update(id, price);
+    public void update(@NotNull(message = "id不能为空") @PathVariable("id") Long id,
+                       @NotNull(message = "价格不能为空") @RequestParam("price") Double price) {
+        serveService.update(id, BigDecimal.valueOf(price));
+    }
+
+    @DeleteMapping("/{id}")
+    @ApiOperation("区域服务删除")
+    @ApiImplicitParams({
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class)
+    })
+    public void delete(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
+        serveService.deleteById(id);
     }
 
     @PutMapping("/onSale/{id}")
@@ -69,11 +75,6 @@ public class ServeController {
     })
     public void onSale(@PathVariable("id") Long id) {
         serveService.onSale(id);
-    }
-
-    @DeleteMapping("/{id}")
-    public Result<String> delete(@PathVariable("id") Long id) {
-        return serveService.delete(id) > 0 ? Result.ok("删除成功") : Result.error("删除失败");
     }
 
     @PutMapping("/offSale/{id}")
@@ -86,20 +87,20 @@ public class ServeController {
     }
 
     @PutMapping("/onHot/{id}")
-    @ApiOperation("区域服务上热门")
+    @ApiOperation("区域服务设置热门")
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class)
     })
-    public void onHot(@PathVariable("id") Long id) {
-        serveService.onHot(id);
+    public void onHot(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
+        serveService.changeHotStatus(id, EnableStatusEnum.ENABLE.getStatus());
     }
 
     @PutMapping("/offHot/{id}")
-    @ApiOperation("区域服务下热门")
+    @ApiOperation("区域服务取消热门")
     @ApiImplicitParams({
-            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class),
+            @ApiImplicitParam(name = "id", value = "服务id", required = true, dataTypeClass = Long.class)
     })
-    public void offHot(@PathVariable("id") Long id) {
-        serveService.offHot(id);
+    public void offHot(@NotNull(message = "id不能为空") @PathVariable("id") Long id) {
+        serveService.changeHotStatus(id, EnableStatusEnum.DISABLE.getStatus());
     }
 }
