@@ -1,15 +1,13 @@
 package com.jzo2o.foundations.controller.consumer;
 
+import com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.jzo2o.foundations.model.dto.response.ServeCategoryResDTO;
 import com.jzo2o.foundations.service.HomeService;
 import io.swagger.annotations.Api;
 import io.swagger.annotations.ApiImplicitParam;
 import io.swagger.annotations.ApiImplicitParams;
 import io.swagger.annotations.ApiOperation;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import javax.annotation.Resource;
 import java.util.List;
@@ -42,5 +40,14 @@ public class FirstPageServeController {
     @GetMapping("/serveTypeList")
     private List<ServeCategoryResDTO> serveTypeList(@RequestParam("regionId") Long regionId) {
         return homeService.queryAllServeIconCategoryByRegionIdCache(regionId);
+    }
+    @GetMapping("/hotServeList")
+    private List<ServeAggregationSimpleResDTO> hotServeList(@RequestParam("regionId") Long regionId) {
+        List<ServeAggregationSimpleResDTO> list = homeService.queryHotServeListCache(regionId);
+        return list;
+    }
+    @GetMapping("/{id}")
+    private List<ServeAggregationSimpleResDTO> getById(@PathVariable("id") Long id) {
+        return homeService.getById(id);
     }
 }

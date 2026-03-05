@@ -48,6 +48,10 @@ public class SpringCacheSyncHandler {
             String key2 = RedisConstants.CacheName.SERVE_TYPE + "::" + regionId;
             redisTemplate.delete(key2);
             homeService.queryAllServeIconCategoryByRegionIdCache(regionId);
+
+            String key3 = RedisConstants.CacheName.HOT_SERVE + "::" + regionId;
+            redisTemplate.delete(key3);
+            homeService.queryHotServeListCache(regionId);
         });
         log.info(">>>>>>>>>>>activeRegionsCacheSync end");
     }

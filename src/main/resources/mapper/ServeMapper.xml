@@ -68,4 +68,30 @@
         </collection>
     </resultMap>
 
+    <select id="getHotServeList"
+            resultMap="serveItemMap">
+        select
+            serve.id,
+            serve.city_code,
+            item.name,
+            item.id serve_item_id,
+            item.unit,
+            item.detail_img,
+            serve.price,
+            item.serve_item_icon
+        from
+            serve_item item inner join serve on serve.serve_item_id = item.id
+        where
+            serve.region_id = #{regionId} and serve.sale_status = 2 and serve.is_hot = 1
+        order by serve.update_time desc
+    </select>
+
+    <resultMap id="serveItemMap" type="com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO">
+        <result column="city_code" property="cityCode"></result>
+        <result column="name" property="serveItemName"></result>
+        <result column="serve_item_id" property="serveItemId"></result>
+        <result column="detail_img" property="detailImg"></result>
+        <result column="serve_item_icon" property="serveItemImg"></result>
+    </resultMap>
+
 </mapper>

@@ -1,5 +1,6 @@
 package com.jzo2o.foundations.service;
 
+import com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO;
 import com.jzo2o.foundations.model.dto.response.ServeCategoryResDTO;
 
 import java.util.List;
@@ -20,4 +21,8 @@ public interface HomeService {
     List<ServeCategoryResDTO> queryServeIconCategoryByRegionIdCache(Long regionId);
 
     List<ServeCategoryResDTO> queryAllServeIconCategoryByRegionIdCache(Long regionId);
+
+    List<ServeAggregationSimpleResDTO> queryHotServeListCache(Long regionId);
+
+    List<ServeAggregationSimpleResDTO> getById(Long id);
 }
