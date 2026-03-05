@@ -91,4 +91,5 @@ public interface IServeService extends IService<Serve> {
      */
     int queryServeCountByServeItemIdAndSaleStatus(Long serveItemId, Integer saleStatus);
 
+    Serve queryServeByIdCache(Long id);
 }
