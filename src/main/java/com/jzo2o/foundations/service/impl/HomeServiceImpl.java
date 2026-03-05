@@ -73,4 +73,25 @@ public class HomeServiceImpl implements HomeService {
 
         return serveCategoryResDTOS;
     }
+
+    @Override
+    @Caching(cacheable = {
+            @Cacheable(value = RedisConstants.CacheName.SERVE_TYPE, key = "#regionId", cacheManager = RedisConstants.CacheManager.FOREVER)
+    })
+    public List<ServeCategoryResDTO> queryAllServeIconCategoryByRegionIdCache(Long regionId) {
+        //1.校验当前城市是否为启用状态
+        Region region = regionService.getById(regionId);
+        if (ObjectUtil.isEmpty(region) || ObjectUtil.equal(FoundationStatusEnum.DISABLE.getStatus(), region.getActiveStatus())) {
+            return Collections.emptyList();
+        }
+
+        //2.根据城市编码查询所有的服务图标
+        List<ServeCategoryResDTO> list = serveMapper.findServeIconCategoryByRegionId(regionId);
+        if (ObjectUtil.isEmpty(list)) {
+            return Collections.emptyList();
+        }
+
+        // 3.返回所有服务类型
+        return list;
+    }
 }

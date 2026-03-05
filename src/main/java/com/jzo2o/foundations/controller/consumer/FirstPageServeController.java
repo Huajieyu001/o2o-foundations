@@ -38,4 +38,9 @@ public class FirstPageServeController {
     public List<ServeCategoryResDTO> serveCategory(@RequestParam("regionId") Long regionId) {
         return homeService.queryServeIconCategoryByRegionIdCache(regionId);
     }
+
+    @GetMapping("/serveTypeList")
+    private List<ServeCategoryResDTO> serveTypeList(@RequestParam("regionId") Long regionId) {
+        return homeService.queryAllServeIconCategoryByRegionIdCache(regionId);
+    }
 }

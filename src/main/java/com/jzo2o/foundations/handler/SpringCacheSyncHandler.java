@@ -41,8 +41,13 @@ public class SpringCacheSyncHandler {
         regionSimpleResDTOS.forEach(regionSimpleResDTO -> {
             Long regionId = regionSimpleResDTO.getId();
 
-            redisTemplate.delete(RedisConstants.CacheName.SERVE_ICON + "::" + regionId);
+            String key1 = RedisConstants.CacheName.SERVE_ICON + "::" + regionId;
+            redisTemplate.delete(key1);
             homeService.queryServeIconCategoryByRegionIdCache(regionId);
+
+            String key2 = RedisConstants.CacheName.SERVE_TYPE + "::" + regionId;
+            redisTemplate.delete(key2);
+            homeService.queryAllServeIconCategoryByRegionIdCache(regionId);
         });
         log.info(">>>>>>>>>>>activeRegionsCacheSync end");
     }

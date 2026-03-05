@@ -18,4 +18,6 @@ public interface HomeService {
      * @return 服务图标列表
      */
     List<ServeCategoryResDTO> queryServeIconCategoryByRegionIdCache(Long regionId);
+
+    List<ServeCategoryResDTO> queryAllServeIconCategoryByRegionIdCache(Long regionId);
 }
