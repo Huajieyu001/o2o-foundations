@@ -94,4 +94,21 @@
         <result column="serve_item_icon" property="serveItemImg"></result>
     </resultMap>
 
+    <select id="getServeDetailById"
+            resultType="com.jzo2o.foundations.model.dto.response.ServeAggregationSimpleResDTO">
+        select
+            serve.id,
+            serve.city_code,
+            item.name,
+            item.id serve_item_id,
+            item.unit,
+            item.detail_img,
+            serve.price,
+            item.serve_item_icon
+        from
+            serve_item item inner join serve on serve.serve_item_id = item.id
+        where
+            serve.id = #{id} and serve.sale_status = 2
+    </select>
+
 </mapper>

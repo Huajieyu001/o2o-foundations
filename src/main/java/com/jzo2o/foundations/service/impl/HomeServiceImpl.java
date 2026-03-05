@@ -116,7 +116,7 @@ public class HomeServiceImpl implements HomeService {
 
     @Override
     public List<ServeAggregationSimpleResDTO> getById(Long id) {
-
-        return List.of();
+        List<ServeAggregationSimpleResDTO> list = serveMapper.getServeDetailById(id);
+        return list;
     }
 }

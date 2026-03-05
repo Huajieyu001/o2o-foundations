@@ -30,4 +30,6 @@ public interface ServeMapper extends BaseMapper<Serve> {
     List<ServeCategoryResDTO> findServeIconCategoryByRegionId(@Param("regionId") Long regionId);
 
     List<ServeAggregationSimpleResDTO> getHotServeList(@Param("regionId") Long regionId);
+
+    List<ServeAggregationSimpleResDTO> getServeDetailById(Long id);
 }
